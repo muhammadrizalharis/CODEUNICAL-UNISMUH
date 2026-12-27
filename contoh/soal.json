@@ -1,0 +1,19 @@
+[
+  {
+    "judul": "Kembalian",
+    "fungsi": "kembalian",
+    "deskripsi": "Tulis `kembalian(harga, bayar)` yang mengembalikan uang kembalian. Bila uangnya kurang, kembalikan -1.",
+    "kode_awal": "function kembalian(harga, bayar) {\n}\n",
+    "jawaban": "const kembalian = (harga, bayar) => (bayar < harga ? -1 : bayar - harga)\n",
+    "contoh": [[[12000, 20000], 8000], [[5000, 2000], -1]],
+    "tersembunyi": [[[7500, 7500], 0], [[0, 1000], 1000]]
+  },
+  {
+    "judul": "Huruf depan",
+    "fungsi": "hurufDepan",
+    "deskripsi": "Tulis `hurufDepan(nama)` yang mengembalikan array berisi huruf pertama tiap kata, dalam huruf besar.",
+    "jawaban": "const hurufDepan = (nama) => nama.split(' ').filter(Boolean).map((kata) => kata[0].toUpperCase())\n",
+    "contoh": [[["nur aini"], ["N", "A"]]],
+    "tersembunyi": [[[""], []], [["  budi  "], ["B"]]]
+  }
+]

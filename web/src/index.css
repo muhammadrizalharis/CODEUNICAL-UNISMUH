@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* Nama warna yang dipakai komponen. Nilainya mengikuti tema di atribut data-tema. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-good: var(--good);
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #0b1020;
+  --panel: #10172c;
+  --raised: #1b2444;
+  --line: #2b3762;
+  --text: #e6e9f7;
+  --muted: #9ca8cc;
+  --brand: #a5b4fc;
+  --on-brand: #11163a;
+  --accent: #67e8f9;
+  --danger: #fda4af;
+  --warn: #fcd34d;
+  --good: #86efac;
+}
+
+:root[data-tema='terang'] {
+  color-scheme: light;
+  --ink: #f5f6fd;
+  --panel: #ffffff;
+  --raised: #e8ebfa;
+  --line: #c5cbe8;
+  --text: #171c36;
+  --muted: #525b7e;
+  --brand: #4f46e5;
+  --on-brand: #ffffff;
+  --accent: #0e7490;
+  --danger: #be123c;
+  --warn: #92400e;
+  --good: #15803d;
+}
+
+body {
+  @apply bg-ink text-text antialiased;
+  /* Kertas berpetak, seperti pada banner. */
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 28%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
+
+dialog::backdrop {
+  background: rgb(5 8 20 / 0.7);
+}
+
+/* Garis tipis berwarna di bawah bilah atas, diambil dari gradasi banner. */
+.garis-warna {
+  border-image: linear-gradient(90deg, #6366f1, #a855f7 45%, #22d3ee) 1;
+}
+
+/* Kursor terminal di belakang judul halaman. */
+.kursor::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.25em;
+  vertical-align: -0.12em;
+  background: var(--good);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kursor::after {
+    animation: berkedip 1.2s step-end 5;
+  }
+}
+
+@keyframes berkedip {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Daftar bergaris di dalam panel. Jarak di ujungnya sudah diberikan oleh panel. */
+.daftar {
+  @apply divide-y divide-line [&>li:first-child]:pt-0 [&>li:last-child]:pb-0;
+}
+
+/* Editor dan nomor barisnya harus memakai ukuran huruf dan tinggi baris yang persis sama. */
+.kode {
+  @apply font-mono text-base leading-6 sm:text-sm sm:leading-6;
+  tab-size: 2;
+}
