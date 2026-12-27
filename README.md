@@ -16,7 +16,7 @@
 
 ## `~` Apa itu CodeUnical?
 
-**`CodeUnical`** = `Code` + `Uni` + `ICAL`: tempat latihan dan ujian pemrograman berbasis web untuk kampus.
+**`CodeUnical`** = tempat latihan dan ujian pemrograman berbasis web untuk kampus.
 
 Mahasiswa mengetik jawabannya sendiri, mencobanya langsung di peramban, dan jawabannya tersimpan otomatis. Pengajar menilai
 dengan kasus uji yang tidak pernah dilihat mahasiswa.
